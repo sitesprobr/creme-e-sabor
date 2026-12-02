@@ -11,7 +11,7 @@ var data = {
   ],
   saboresTradicional: [
     ["Pudim", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182811.png"],
-    ["Morango com geleia", "120ml • avulso", 7],
+    ["Morango com geleia", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182841.png"],
     ["Uva com geleia", "120ml • avulso", 7],
     ["Romeu e Julieta", "120ml • avulso", 7],
     ["Maracujá com caldinha", "120ml • avulso", 7],
