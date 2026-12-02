@@ -10,7 +10,7 @@ var data = {
     ["Kit 150 unidades", "até 5 sabores • 60ml cada", 630, true]
   ],
   saboresTradicional: [
-    ["Pudim", "120ml • avulso", 7],
+    ["Pudim", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182811.png"],
     ["Morango com geleia", "120ml • avulso", 7],
     ["Uva com geleia", "120ml • avulso", 7],
     ["Romeu e Julieta", "120ml • avulso", 7],
