@@ -109,7 +109,6 @@
     .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
     .q button.add { background: var(--accent); color: #fff }
     .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--ink) }
-    .q .quero { width: auto; height: 34px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: #fff; font: 700 13.5px inherit; white-space: nowrap }
 
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 }
@@ -358,6 +357,11 @@
       if (document.getElementById("drawer").classList.contains("aberto")) renderCarrinho();
     }
 
+    function preext(it) {
+      if (it.avulso) return " <small>a combinar 💬</small>";
+      return it.sub ? " <small>" + it.sub + "</small>" : "";
+    }
+
     function renderCarrinho() {
       var box = document.getElementById("carrinho-itens");
       box.innerHTML = "";
@@ -381,7 +385,6 @@
         var it = qty[key];
         var row = document.createElement("div"); row.className = "ci";
         var nome = document.createElement("span"); nome.className = "nome";
-        var pretext = it.avulso ? " <small>a combinar 💬</small>" : (it.sub ? " <small>" + it.sub + "</small>" : "");
         nome.innerHTML = it.nome + preext(it);
         var q = document.createElement("div"); q.className = "q";
         var minus = document.createElement("button"); minus.textContent = "−";
@@ -401,11 +404,6 @@
       else txt += " • valor a combinar 💬";
       totalEl.textContent = txt;
       freteEl.style.display = (t >= FRETE_GRATIS_MIN) ? "block" : "none";
-    }
-
-    function preext(it) {
-      if (it.avulso) return " <small>a combinar 💬</small>";
-      return it.sub ? " <small>" + it.sub + "</small>" : "";
     }
 
     function abrirCarrinho() { renderCarrinho(); document.getElementById("overlay").classList.add("aberto"); document.getElementById("drawer").classList.add("aberto"); }
