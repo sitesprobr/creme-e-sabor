@@ -135,7 +135,7 @@
     .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
     .q button.add { background: var(--accent); color: #fff }
     .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--ink) }
-    .q .zapkit { width: auto; height: 36px; padding: 0 16px; border-radius: 999px; background: #25d366; color: #fff; font: 700 13.5px inherit; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; text-decoration: none }
+    .q .zapkit { width: auto; height: 36px; padding: 0 16px; border-radius: 999px; background: #25d366; color: #fff; font: 700 13.5px inherit; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 0 }
 
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 }
@@ -297,6 +297,28 @@
     </div>
   </aside>
 
+  <div class="overlay" id="overlay-kit"></div>
+  <aside class="drawer" id="drawer-kit" aria-label="Pedido de Kit Festa">
+    <div class="drawer-topo">
+      <h3 id="kit-titulo">Kit Festa ✨</h3>
+      <button class="drawer-fechar" id="fechar-kit" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-dados" style="padding-top:4px">
+      <p style="color:var(--muted);font-size:13px;font-weight:600;margin:0 0 6px" id="kit-resumo"></p>
+      <label for="k-nome">Seu nome</label>
+      <input id="k-nome" type="text" placeholder="Nome completo">
+      <label for="k-tel">Telefone / WhatsApp</label>
+      <input id="k-tel" type="tel" placeholder="(00) 90000-0000">
+      <label for="k-sabor">Sabores escolhidos</label>
+      <input id="k-sabor" type="text" placeholder="Ex: Pudim, Oreo, Ninho...">
+      <label for="k-data">Data da festa/entrega</label>
+      <input id="k-data" type="text" placeholder="Ex: 20/12">
+    </div>
+    <div class="drawer-rodape">
+      <button class="btn" id="finalizar-kit">Enviar pedido no WhatsApp</button>
+    </div>
+  </aside>
+
   <script src="menu.js"></script>
   <script>
     var WHATS = "5518991515074";
@@ -305,6 +327,7 @@
     var PIX_TITULAR = "Valéria Madalena da Silva";
     var FRETE_GRATIS_MIN = 6;
     var qty = {};
+    var kitAtual = null;
 
     function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
 
@@ -347,9 +370,16 @@
 
     function keyOf(cat, i) { return cat + "#" + i; }
 
-    function zapKitLink(nome, sub, preco) {
-      var t = "Olá! Tenho interesse no " + nome + " (" + sub + ") — " + fmt(preco) + " do Creme & Sabor 🍧. Pode me passar mais detalhes?";
-      return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t);
+    function abrirKit(nome, sub, preco) {
+      kitAtual = { nome: nome, sub: sub, preco: preco };
+      document.getElementById("kit-titulo").textContent = nome + " ✨";
+      document.getElementById("kit-resumo").textContent = (sub ? sub + " • " : "") + fmt(preco);
+      document.getElementById("overlay-kit").classList.add("aberto");
+      document.getElementById("drawer-kit").classList.add("aberto");
+    }
+    function fecharKit() {
+      document.getElementById("overlay-kit").classList.remove("aberto");
+      document.getElementById("drawer-kit").classList.remove("aberto");
     }
 
     function render(id, cat, list) {
@@ -376,11 +406,10 @@
         card.appendChild(esq);
         var q = document.createElement("div"); q.className = "q";
         if (negociar) {
-          var a = document.createElement("a"); a.className = "zapkit";
-          a.href = zapKitLink(n, sub, preco);
-          a.target = "_blank"; a.rel = "noopener";
-          a.innerHTML = "💬 Pedir no Zap";
-          q.appendChild(a);
+          var btnk = document.createElement("button"); btnk.className = "zapkit"; btnk.type = "button";
+          btnk.innerHTML = "💬 Pedir no Zap";
+          btnk.onclick = function () { abrirKit(n, sub, preco); };
+          q.appendChild(btnk);
         } else {
           var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
           var out = document.createElement("output"); out.hidden = true;
@@ -432,7 +461,7 @@
       var box = document.getElementById("carrinho-itens");
       box.innerHTML = "";
       var keys = []; for (var k in qty) if (qty[k].n) keys.push(k);
-      var dados = document.querySelector(".drawer-dados");
+      var dados = document.querySelector("#drawer .drawer-dados");
       var totalEl = document.getElementById("drawer-total");
       var freteEl = document.getElementById("drawer-frete");
       if (!keys.length) {
@@ -478,8 +507,11 @@
     document.getElementById("send").onclick = abrirCarrinho;
     document.getElementById("fechar").onclick = fecharCarrinho;
     document.getElementById("overlay").onclick = fecharCarrinho;
+    document.getElementById("fechar-kit").onclick = fecharKit;
+    document.getElementById("overlay-kit").onclick = fecharKit;
 
     function val(id) { var e = document.getElementById(id); return e && e.value ? e.value.trim() : ""; }
+
     document.getElementById("finalizar").onclick = function () {
       if (!totalItens()) return;
       var lines = [];
@@ -498,6 +530,20 @@
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
       if (endereco) msg += "\nEndereço para entrega: " + endereco;
+      msg += "\n\n📍 Encomendas fora de Andradina: frete a combinar.";
+      if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
+    };
+
+    document.getElementById("finalizar-kit").onclick = function () {
+      if (!kitAtual) return;
+      var nome = val("k-nome"), tel = val("k-tel"), sabor = val("k-sabor"), dt = val("k-data");
+      var msg = "Olá! Gostaria de encomendar um Kit Festa no Creme & Sabor 🍧✨:\n";
+      msg += "• " + kitAtual.nome + (kitAtual.sub ? " (" + kitAtual.sub + ")" : "") + " — " + fmt(kitAtual.preco);
+      if (sabor) msg += "\n\nSabores escolhidos: " + sabor;
+      if (dt) msg += "\nData da festa/entrega: " + dt;
+      if (nome) msg += "\nNome: " + nome;
+      if (tel) msg += "\nTelefone: " + tel;
       msg += "\n\n⭐ Lembrete: pedidos com 10 dias de antecedência.";
       msg += "\n📍 Encomendas fora de Andradina: frete a combinar.";
       if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
