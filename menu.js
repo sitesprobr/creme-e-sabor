@@ -16,7 +16,7 @@ var data = {
     ["Romeu e Julieta", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182929.png"],
     ["Maracujá com caldinha", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182957.png"],
     ["Oreo", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182857.png"],
-    ["Churros", "120ml • avulso", 7]
+    ["Churros", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 183015.png"]
   ],
   saboresTrufado: [
     ["Maracujá trufado na casquinha de chocolate", "120ml • avulso", 8, false, "Captura de tela 2026-12-02 182821.png"],
