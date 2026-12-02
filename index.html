@@ -530,7 +530,6 @@
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
       if (endereco) msg += "\nEndereço para entrega: " + endereco;
-      msg += "\n\n📍 Encomendas fora de Andradina: frete a combinar.";
       if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
     };
