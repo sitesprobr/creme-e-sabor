@@ -9,14 +9,14 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #fbf3d9;
+      --bg: #fbe4f0;
       --card: #fff;
       --ink: #5a1f45;
       --muted: #9d6f8a;
-      --accent: #7a1f52;
-      --accent2: #b05a8f;
+      --accent: #a01e6c;
+      --accent2: #d15a9e;
       --gold: #e8b73f;
-      --line: #f0dcc9;
+      --line: #f3d6e6;
       color-scheme: light;
     }
 
@@ -31,15 +31,15 @@
       padding-bottom: 96px;
       position: relative;
       overflow-x: hidden;
-      background: radial-gradient(130% 70% at 50% 0%, #f6e7b8 0%, #fbf3d9 55%);
+      background: radial-gradient(130% 70% at 50% 0%, #f7cfe6 0%, #fbe4f0 55%);
       background-attachment: fixed;
     }
 
     .brilhos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
     .brilhos span {
-      position: absolute; top: -30px; color: #d79 abf; color: #cf98bf; opacity: 0;
+      position: absolute; top: -30px; color: #e59ac6; opacity: 0;
       animation: cairBrilho linear infinite; user-select: none; font-size: 18px;
-      text-shadow: 0 0 8px rgba(207,152,191,.7);
+      text-shadow: 0 0 8px rgba(229,154,198,.7);
     }
     @keyframes cairBrilho {
       0% { transform: translateY(-30px) rotate(0); opacity: 0 }
@@ -54,7 +54,7 @@
     .logo {
       width: 200px; max-width: 62%; height: auto; object-fit: contain; margin: 6px auto 8px; display: none;
       border-radius: 50%;
-      filter: drop-shadow(0 6px 16px rgba(122,31,82,.3));
+      filter: drop-shadow(0 6px 16px rgba(160,30,108,.3));
       animation: logoEntra .9s ease both, logoFlutua 3.6s ease-in-out .9s infinite;
     }
     @keyframes logoEntra { 0% { opacity: 0; transform: scale(.7) } 60% { transform: scale(1.05) } 100% { opacity: 1; transform: scale(1) } }
@@ -62,28 +62,38 @@
     .titulo {
       font-family: 'Pacifico', cursive; font-size: 44px; line-height: 1.05; margin: 6px 0 2px;
       background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 2px 4px rgba(122,31,82,.2));
+      filter: drop-shadow(0 2px 4px rgba(160,30,108,.2));
     }
     .tag { color: var(--muted); margin: 8px 0 0; font-weight: 700; letter-spacing: .3px }
+    .aviso-topo {
+      display: inline-block; margin: 14px auto 0; background: rgba(232,183,63,.2); border: 1px solid var(--gold);
+      color: #a0781f; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+    }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
     .cat {
-      font-family: 'Pacifico', cursive; font-size: 30px; color: #fff;
+      font-family: 'Pacifico', cursive; font-size: 29px; color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent2)); padding: 8px 26px; border-radius: 999px;
-      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(122,31,82,.3);
+      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(160,30,108,.3);
     }
     .cat-wrap { text-align: center }
     .cat-nota { color: var(--muted); font-size: 13px; font-weight: 600; margin: 4px 0 14px }
 
-    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(122,31,82,.08); transition: transform .2s ease, box-shadow .2s ease }
-    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(122,31,82,.16) }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(160,30,108,.08); transition: transform .2s ease, box-shadow .2s ease }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(160,30,108,.16) }
     .item .esq { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0 }
-    .item .thumb { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; flex: none; border: 1px solid var(--line); cursor: pointer; background: #faf0e6 }
     .item .nome-wrap { flex: 1; min-width: 0 }
     .item .nome { font-weight: 700; font-size: 16.5px; color: var(--ink) }
     .item .desc { color: var(--muted); font-size: 13px }
     .item .desc b { color: var(--accent); font-weight: 800 }
+
+    .listas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+    .listas .bloco { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(160,30,108,.08) }
+    .listas .bloco.full { grid-column: 1 / -1 }
+    .listas h4 { font-family: 'Pacifico', cursive; color: var(--accent); font-size: 19px; margin: 0 0 8px; text-align: center }
+    .listas ul { margin: 0; padding-left: 18px }
+    .listas li { font-size: 14px; margin: 3px 0; color: var(--ink) }
 
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease }
     .reveal.show { opacity: 1; transform: none }
@@ -96,7 +106,7 @@
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 }
     .pix .pix-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px }
-    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #faf0e6; border: 1px dashed var(--accent2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
+    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fbe4f0; border: 1px dashed var(--accent2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
     .pix .pix-chave .pix-valor { font-weight: 800; color: var(--accent); word-break: break-all; text-align: left; font-size: 15px }
     .pix .pix-copiar { flex: none; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 700 13px inherit; padding: 10px 16px; cursor: pointer }
     .pix .pix-copiar.ok { background: #2e9e4f }
@@ -106,7 +116,7 @@
     .pagamento { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .pagamento .pag-tit { font-family: 'Pacifico', cursive; font-size: 22px; color: var(--accent); margin: 0 0 12px }
     .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
-    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #faf0e6; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
+    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #fbe4f0; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
 
     .info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .info p { margin: 5px 0 }
@@ -117,7 +127,7 @@
     .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
     .bar button:not(:disabled) { animation: pulsaBtn 2s ease-in-out infinite }
     .bar button:disabled { opacity: .45; cursor: default; animation: none }
-    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(122,31,82,.45) } 70% { box-shadow: 0 0 0 12px rgba(122,31,82,0) } }
+    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(160,30,108,.45) } 70% { box-shadow: 0 0 0 12px rgba(160,30,108,0) } }
 
     .overlay { position: fixed; inset: 0; background: rgba(50,15,40,.5); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
     .overlay.aberto { opacity: 1; pointer-events: auto }
@@ -136,17 +146,16 @@
     .drawer-dados { padding: 6px 20px 2px }
     .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px }
     .drawer-dados input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 15px inherit; padding: 11px }
+    .drawer-dados .dica { color: var(--muted); font-size: 12px; font-weight: 600; margin: 6px 0 0 }
     .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
-
-    .lightbox { position: fixed; inset: 0; z-index: 40; background: rgba(40,10,30,.85); display: none; align-items: center; justify-content: center; padding: 20px }
-    .lightbox.aberto { display: flex }
-    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.5) }
-    .lightbox .fechar-lb { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #333; font: 700 22px/1 inherit; cursor: pointer }
 
     @media (prefers-reduced-motion: reduce) {
       .brilhos, .bar button, .logo { animation: none !important }
       .reveal { opacity: 1; transform: none }
+    }
+    @media (max-width: 420px) {
+      .listas { grid-template-columns: 1fr }
     }
   </style>
 </head>
@@ -157,13 +166,23 @@
     <header>
       <img class="logo" id="logo" src="logo.png" alt="Creme & Sabor">
       <h1 class="titulo">Creme &amp; Sabor</h1>
-      <p class="tag">🍧 Geladinhos Gourmet • cremosos e irresistíveis ✨</p>
+      <p class="tag">🍧 Kits mini geladinhos gourmet para suas festas e comemorações! ✨</p>
+      <div class="aviso-topo">⭐ Pedidos com 10 dias de antecedência • Garanta sua data!</div>
       <div class="divisor"></div>
     </header>
 
-    <div class="cat-wrap"><div class="cat">🍧 Geladinhos Gourmet</div></div>
-    <p class="cat-nota">Feitos com muito carinho • escolha seus sabores favoritos 💜</p>
-    <div id="geladinhos"></div>
+    <div class="cat-wrap"><div class="cat">🍧 Kits Tradicional</div></div>
+    <p class="cat-nota">60ml cada geladinho • escolha os sabores da linha tradicional 💜</p>
+    <div id="kits-tradicional"></div>
+
+    <div class="cat-wrap"><div class="cat">✨ Kits Trufado</div></div>
+    <p class="cat-nota">60ml cada geladinho • escolha os sabores da linha trufada 🍫</p>
+    <div id="kits-trufado"></div>
+
+    <div class="listas">
+      <div class="bloco reveal"><h4>💜 Linha Tradicional</h4><ul id="sabores-tradicional"></ul></div>
+      <div class="bloco reveal"><h4>🍫 Linha Trufada</h4><ul id="sabores-trufado"></ul></div>
+    </div>
 
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
@@ -187,7 +206,7 @@
 
     <div class="info">
       <p>🍧 Monte seu pedido e chame no WhatsApp!</p>
-      <p id="insta-wrap" style="display:none">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
+      <p id="insta-wrap">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
       <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
     </div>
   </main>
@@ -207,25 +226,22 @@
       <input id="c-nome" type="text" placeholder="Nome completo">
       <label for="c-tel">Telefone / WhatsApp</label>
       <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
-      <label for="c-end">Endereço de entrega (ou retirada)</label>
-      <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
+      <label for="c-sabor">Sabores escolhidos</label>
+      <input id="c-sabor" type="text" placeholder="Ex: Pudim, Oreo, Ninho com Nutella...">
+      <label for="c-data">Data da festa/entrega</label>
+      <input id="c-data" type="text" placeholder="Ex: 20/12 (lembre: 10 dias de antecedência)">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: sabores, ponto de referência...">
+      <input id="c-obs" type="text" placeholder="Ex: ponto de referência, recado...">
     </div>
     <div class="drawer-rodape">
       <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
     </div>
   </aside>
 
-  <div class="lightbox" id="lightbox">
-    <button class="fechar-lb" id="fechar-lb" aria-label="Fechar imagem">✕</button>
-    <img id="lightbox-img" src="" alt="Foto ampliada">
-  </div>
-
   <script src="menu.js"></script>
   <script>
-    var WHATS = "0000000000";
-    var INSTA = "";
+    var WHATS = "5518991515074";
+    var INSTA = "creme_e_sabor";
     var PIX_CHAVE = "";
     var PIX_TITULAR = "";
     var qty = {};
@@ -269,54 +285,47 @@
       }
     })();
 
-    function abrirImagem(src) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("lightbox").classList.add("aberto");
-    }
-
     function keyOf(cat, i) { return cat + "#" + i; }
 
     function render(id, cat, list) {
       var box = document.getElementById(id);
       if (!box || !list) return;
       list.forEach(function (it, i) {
-        var n = it[0], sub = it[1] || "", preco = it[2], img = it[3] || "";
+        var n = it[0], sub = it[1] || "", preco = it[2];
         var key = keyOf(cat, i);
         var card = document.createElement("div"); card.className = "item reveal";
         var esq = document.createElement("div"); esq.className = "esq";
-        if (img) {
-          var im = document.createElement("img"); im.className = "thumb"; im.src = img; im.alt = n; im.loading = "lazy";
-          im.onclick = function () { abrirImagem(img); };
-          esq.appendChild(im);
-        }
         var wrap = document.createElement("div"); wrap.className = "nome-wrap";
         var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
         wrap.appendChild(nm);
         var dline = document.createElement("div"); dline.className = "desc";
-        if (preco > 0) {
-          dline.innerHTML = (sub ? sub + " • " : "") + "<b>" + fmt(preco) + "</b>";
-        } else {
-          dline.innerHTML = (sub ? sub + " • " : "") + "<b>sob consulta</b>";
-        }
+        dline.innerHTML = (sub ? sub + " • " : "") + "<b>" + fmt(preco) + "</b>";
         wrap.appendChild(dline);
         esq.appendChild(wrap);
         card.appendChild(esq);
-        if (preco > 0) {
-          var q = document.createElement("div"); q.className = "q";
-          var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
-          var out = document.createElement("output"); out.hidden = true;
-          var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
-          function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
-          plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, sub: sub, preco: preco, n: 0 }; qty[key].n++; upd(); };
-          minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
-          q.append(minus, out, plus);
-          card.appendChild(q);
-        }
+        var q = document.createElement("div"); q.className = "q";
+        var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+        var out = document.createElement("output"); out.hidden = true;
+        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+        function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+        plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, sub: sub, preco: preco, n: 0 }; qty[key].n++; upd(); };
+        minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+        q.append(minus, out, plus);
+        card.appendChild(q);
         box.appendChild(card);
       });
     }
 
-    render("geladinhos", "geladinhos", data.geladinhos);
+    function renderLista(id, arr) {
+      var ul = document.getElementById(id);
+      if (!ul || !arr) return;
+      arr.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    }
+
+    render("kits-tradicional", "kits-tradicional", data.kitsTradicional);
+    render("kits-trufado", "kits-trufado", data.kitsTrufado);
+    renderLista("sabores-tradicional", data.saboresTradicional);
+    renderLista("sabores-trufado", data.saboresTrufado);
 
     (function () {
       var els = document.querySelectorAll(".reveal");
@@ -326,9 +335,6 @@
       }, { threshold: .1 });
       els.forEach(function (e) { obs.observe(e); });
     })();
-
-    document.getElementById("fechar-lb").onclick = function () { document.getElementById("lightbox").classList.remove("aberto"); };
-    document.getElementById("lightbox").onclick = function (e) { if (e.target.id === "lightbox") this.classList.remove("aberto"); };
 
     function totalItens() { var t = 0; for (var k in qty) t += qty[k].n; return t; }
     function totalValor() { var v = 0; for (var k in qty) v += qty[k].n * qty[k].preco; return v; }
@@ -393,15 +399,17 @@
         var it = qty[k];
         lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
       }
-      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
+      var nome = val("c-nome"), tel = val("c-tel"), sabor = val("c-sabor"), dt = val("c-data"), obs = val("c-obs");
       var t = totalItens();
       var msg = "Olá! Gostaria de fazer um pedido no Creme & Sabor 🍧:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
-      if (end) msg += "\nEndereço: " + end;
+      if (sabor) msg += "\nSabores: " + sabor;
+      if (dt) msg += "\nData: " + dt;
       if (obs) msg += "\nObservações: " + obs;
-      if (PIX_CHAVE) msg += "\n\n💳 Pagamento via Pix\nChave: " + PIX_CHAVE + "\nTitular: " + PIX_TITULAR;
+      msg += "\n\n⭐ Lembrete: pedidos com 10 dias de antecedência.";
+      if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
     };
   </script>
