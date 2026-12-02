@@ -79,6 +79,10 @@
       display: inline-block; margin: 10px auto 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
       color: #ffe9f5; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
     }
+    .aviso-gratis {
+      display: inline-block; margin: 10px auto 0; background: rgba(37,211,102,.18); border: 1px solid #25d366;
+      color: #b6f5cf; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+    }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
@@ -131,6 +135,7 @@
     .info p { margin: 5px 0 }
     .info a { color: var(--accent); font-weight: 700 }
     .info .frete-info { color: var(--accent); font-weight: 700 }
+    .info .gratis-info { color: #1f8f4d; font-weight: 700 }
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px }
 
     .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #44103a; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: center; z-index: 10 }
@@ -149,6 +154,7 @@
     .drawer-fechar { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--line); color: var(--ink); font: 700 18px/1 inherit; cursor: pointer }
     .drawer-itens { overflow-y: auto; padding: 4px 20px; flex: 1 }
     .drawer-itens .vazio { color: var(--muted); text-align: center; padding: 30px 0 }
+    .drawer-frete { margin: 6px 20px 0; padding: 10px 14px; border-radius: 12px; background: rgba(37,211,102,.14); border: 1px solid #25d366; color: #1f8f4d; font-weight: 700; font-size: 13px; text-align: center; display: none }
     .drawer-total { padding: 8px 20px; font-weight: 700; color: var(--accent); text-align: right; font-size: 16px }
     .ci { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line) }
     .ci .nome { flex: 1; color: var(--ink) }
@@ -176,7 +182,8 @@
       <h1 class="titulo">Creme &amp; Sabor</h1>
       <p class="tag">🍧 Kits mini geladinhos gourmet para suas festas e comemorações! ✨</p>
       <div class="aviso-topo">⭐ Pedidos com 10 dias de antecedência • Garanta sua data!</div>
-      <div class="aviso-frete">🚚 Encomendas fora de Andradina: frete a combinar</div>
+      <div class="aviso-gratis">🚚 Entrega GRÁTIS a partir de 6 geladinhos avulsos!</div>
+      <div class="aviso-frete">📍 Encomendas fora de Andradina: frete a combinar</div>
       <div class="divisor"></div>
     </header>
 
@@ -189,11 +196,11 @@
     <div id="kits-trufado"></div>
 
     <h3 class="listas-tit">💜 Geladinhos avulsos — Tradicional</h3>
-    <p class="listas-nota">120ml • escolha a quantidade e monte seu pedido 💜</p>
+    <p class="listas-nota">120ml • entrega grátis a partir de 6 unidades 🚚</p>
     <div id="sabores-tradicional"></div>
 
     <h3 class="listas-tit">🍫 Geladinhos avulsos — Trufado</h3>
-    <p class="listas-nota">120ml • escolha a quantidade e monte seu pedido 🍫</p>
+    <p class="listas-nota">120ml • entrega grátis a partir de 6 unidades 🚚</p>
     <div id="sabores-trufado"></div>
 
     <div class="pix" id="pix-box">
@@ -218,7 +225,8 @@
 
     <div class="info">
       <p>🍧 Monte seu pedido e chame no WhatsApp!</p>
-      <p class="frete-info">🚚 Encomendas fora de Andradina: frete a combinar</p>
+      <p class="gratis-info">🚚 Entrega grátis a partir de 6 geladinhos avulsos!</p>
+      <p class="frete-info">📍 Encomendas fora de Andradina: frete a combinar</p>
       <p id="insta-wrap">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
       <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
     </div>
@@ -233,6 +241,7 @@
       <button class="drawer-fechar" id="fechar" aria-label="Fechar">✕</button>
     </div>
     <div class="drawer-itens" id="carrinho-itens"></div>
+    <div class="drawer-frete" id="drawer-frete">🚚 Entrega GRÁTIS garantida (6+ geladinhos avulsos)!</div>
     <div class="drawer-total" id="drawer-total"></div>
     <div class="drawer-dados">
       <label for="c-nome">Seu nome</label>
@@ -257,6 +266,7 @@
     var INSTA = "creme_e_sabor";
     var PIX_CHAVE = "";
     var PIX_TITULAR = "";
+    var FRETE_GRATIS_MIN = 6;
     var qty = {};
 
     function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
@@ -387,12 +397,14 @@
       var keys = []; for (var k in qty) if (qty[k].n) keys.push(k);
       var dados = document.querySelector(".drawer-dados");
       var totalEl = document.getElementById("drawer-total");
+      var freteEl = document.getElementById("drawer-frete");
       if (!keys.length) {
         var v = document.createElement("p"); v.className = "vazio";
         v.textContent = "Seu pedido está vazio.";
         box.appendChild(v);
         document.getElementById("finalizar").disabled = true;
         totalEl.textContent = "";
+        freteEl.style.display = "none";
         if (dados) dados.style.display = "none";
         return;
       }
@@ -420,6 +432,7 @@
       if (v > 0) txt += " = " + fmt(v) + (temAvulso ? " + avulsos a combinar" : "");
       else txt += " • valor a combinar 💬";
       totalEl.textContent = txt;
+      freteEl.style.display = (totalAvulsos() >= FRETE_GRATIS_MIN) ? "block" : "none";
     }
 
     function abrirCarrinho() { renderCarrinho(); document.getElementById("overlay").classList.add("aberto"); document.getElementById("drawer").classList.add("aberto"); }
@@ -437,7 +450,7 @@
         if (!qty[k].n) continue;
         var it = qty[k];
         if (it.avulso) {
-          lines.push("• " + it.n + "x " + it.nome + " (avulso — valor a combinar)");
+          lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
         } else {
           lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
         }
@@ -447,15 +460,15 @@
       var v = totalValor();
       var msg = "Olá! Gostaria de fazer um pedido no Creme & Sabor 🍧:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "");
-      if (v > 0) msg += " = " + fmt(v) + (totalAvulsos() > 0 ? " + avulsos a combinar" : "");
-      else msg += " (valor a combinar)";
+      if (v > 0) msg += " = " + fmt(v);
+      if (totalAvulsos() >= FRETE_GRATIS_MIN) msg += "\n🚚 Entrega grátis (6+ geladinhos avulsos)!";
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
       if (sabor) msg += "\nSabores: " + sabor;
       if (dt) msg += "\nData: " + dt;
       if (obs) msg += "\nObservações: " + obs;
       msg += "\n\n⭐ Lembrete: pedidos com 10 dias de antecedência.";
-      msg += "\n🚚 Encomendas fora de Andradina: frete a combinar.";
+      msg += "\n📍 Encomendas fora de Andradina: frete a combinar.";
       if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
     };
