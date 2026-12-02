@@ -289,10 +289,6 @@
       <input id="c-nome" type="text" placeholder="Nome completo">
       <label for="c-tel">Telefone / WhatsApp</label>
       <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
-      <label for="c-sabor">Sabores escolhidos</label>
-      <input id="c-sabor" type="text" placeholder="Ex: Pudim, Oreo, Sensação...">
-      <label for="c-data">Data da festa/entrega</label>
-      <input id="c-data" type="text" placeholder="Ex: 20/12">
       <label for="c-obs">Endereço para entrega</label>
       <input id="c-obs" type="text" placeholder="Rua, número, bairro, cidade e ponto de referência">
     </div>
@@ -492,7 +488,7 @@
         var it = qty[k];
         lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
       }
-      var nome = val("c-nome"), tel = val("c-tel"), sabor = val("c-sabor"), dt = val("c-data"), endereco = val("c-obs");
+      var nome = val("c-nome"), tel = val("c-tel"), endereco = val("c-obs");
       var t = totalItens();
       var v = totalValor();
       var msg = "Olá! Gostaria de fazer um pedido no Creme & Sabor 🍧:\n" + lines.join("\n");
@@ -501,8 +497,6 @@
       if (totalAvulsos() >= FRETE_GRATIS_MIN) msg += "\n🚚 Entrega grátis (6+ geladinhos avulsos)!";
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
-      if (sabor) msg += "\nSabores: " + sabor;
-      if (dt) msg += "\nData: " + dt;
       if (endereco) msg += "\nEndereço para entrega: " + endereco;
       msg += "\n\n⭐ Lembrete: pedidos com 10 dias de antecedência.";
       msg += "\n📍 Encomendas fora de Andradina: frete a combinar.";
