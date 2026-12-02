@@ -109,6 +109,7 @@
     .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
     .q button.add { background: var(--accent); color: #fff }
     .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--ink) }
+    .q .zapkit { width: auto; height: 36px; padding: 0 16px; border-radius: 999px; background: #25d366; color: #fff; font: 700 13.5px inherit; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; text-decoration: none }
 
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 }
@@ -179,11 +180,11 @@
     </header>
 
     <div class="cat-wrap"><div class="cat">🍧 Kits Tradicional</div></div>
-    <p class="cat-nota">60ml cada geladinho • escolha os sabores da linha tradicional 💜</p>
+    <p class="cat-nota">60ml cada geladinho • combine os sabores direto no WhatsApp 💜</p>
     <div id="kits-tradicional"></div>
 
     <div class="cat-wrap"><div class="cat">✨ Kits Trufado</div></div>
-    <p class="cat-nota">60ml cada geladinho • escolha os sabores da linha trufada 🍫</p>
+    <p class="cat-nota">60ml cada geladinho • combine os sabores direto no WhatsApp 🍫</p>
     <div id="kits-trufado"></div>
 
     <h3 class="listas-tit">💜 Geladinhos avulsos — Tradicional</h3>
@@ -298,11 +299,16 @@
 
     function keyOf(cat, i) { return cat + "#" + i; }
 
+    function zapKitLink(nome, sub, preco) {
+      var t = "Olá! Tenho interesse no " + nome + " (" + sub + ") — " + fmt(preco) + " do Creme & Sabor 🍧. Pode me passar mais detalhes?";
+      return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t);
+    }
+
     function render(id, cat, list) {
       var box = document.getElementById(id);
       if (!box || !list) return;
       list.forEach(function (it, i) {
-        var n = it[0], sub = it[1] || "", preco = it[2];
+        var n = it[0], sub = it[1] || "", preco = it[2], negociar = it[3] === true;
         var semPreco = !preco;
         var key = keyOf(cat, i);
         var card = document.createElement("div"); card.className = "item reveal";
@@ -316,13 +322,23 @@
         esq.appendChild(wrap);
         card.appendChild(esq);
         var q = document.createElement("div"); q.className = "q";
-        var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
-        var out = document.createElement("output"); out.hidden = true;
-        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
-        function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
-        plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, sub: sub, preco: preco, avulso: semPreco, n: 0 }; qty[key].n++; upd(); };
-        minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
-        q.append(minus, out, plus);
+        if (negociar) {
+          var a = document.createElement("a"); a.className = "zapkit";
+          a.href = zapKitLink(n, sub, preco);
+          a.target = "_blank"; a.rel = "noopener";
+          a.innerHTML = "💬 Pedir no Zap";
+          q.appendChild(a);
+        } else {
+          var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+          var out = document.createElement("output"); out.hidden = true;
+          var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+          (function () {
+            function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+            plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, sub: sub, preco: preco, avulso: semPreco, n: 0 }; qty[key].n++; upd(); };
+            minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+          })();
+          q.append(minus, out, plus);
+        }
         card.appendChild(q);
         box.appendChild(card);
       });
