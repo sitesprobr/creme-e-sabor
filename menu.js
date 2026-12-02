@@ -19,7 +19,7 @@ var data = {
     ["Churros", "120ml • avulso", 7]
   ],
   saboresTrufado: [
-    ["Maracujá trufado na casquinha de chocolate", "120ml • avulso", 8],
+    ["Maracujá trufado na casquinha de chocolate", "120ml • avulso", 8, false, "Captura de tela 2026-12-02 182821.png"],
     ["Uva trufada na casquinha de chocolate", "120ml • avulso", 8],
     ["Sensação (morango na casquinha)", "120ml • avulso", 8]
   ]
