@@ -9,7 +9,7 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #fbe4f0;
+      --bg: #521240;
       --card: #fff;
       --ink: #5a1f45;
       --muted: #9d6f8a;
@@ -24,50 +24,56 @@
 
     body {
       margin: 0;
-      color: var(--ink);
+      color: #fff;
       font-family: 'Quicksand', system-ui, sans-serif;
       font-weight: 500;
       line-height: 1.5;
       padding-bottom: 96px;
       position: relative;
       overflow-x: hidden;
-      background: radial-gradient(130% 70% at 50% 0%, #f7cfe6 0%, #fbe4f0 55%);
+      background: radial-gradient(135% 80% at 50% 0%, #8a2560 0%, #6a1a4e 42%, #44103a 100%);
       background-attachment: fixed;
     }
 
     .brilhos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
     .brilhos span {
-      position: absolute; top: -30px; color: #e59ac6; opacity: 0;
+      position: absolute; top: -30px; color: #ffd9ef; opacity: 0;
       animation: cairBrilho linear infinite; user-select: none; font-size: 18px;
-      text-shadow: 0 0 8px rgba(229,154,198,.7);
+      text-shadow: 0 0 10px rgba(255,210,240,.9);
     }
     @keyframes cairBrilho {
       0% { transform: translateY(-30px) rotate(0); opacity: 0 }
-      10% { opacity: .9 }
-      90% { opacity: .9 }
+      10% { opacity: .95 }
+      90% { opacity: .95 }
       100% { transform: translateY(108vh) rotate(360deg); opacity: 0 }
     }
 
     main { max-width: 620px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 1 }
 
-    header { text-align: center; padding: 30px 0 8px; overflow: visible }
+    header { text-align: center; padding: 22px 0 8px; overflow: visible }
+    .banner {
+      width: 100%; height: auto; display: block; margin: 0 auto 10px; border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.18);
+      animation: bannerEntra .9s ease both;
+    }
+    @keyframes bannerEntra { 0% { opacity: 0; transform: translateY(-12px) scale(.98) } 100% { opacity: 1; transform: none } }
     .logo {
       width: 200px; max-width: 62%; height: auto; object-fit: contain; margin: 6px auto 8px; display: none;
       border-radius: 50%;
-      filter: drop-shadow(0 6px 16px rgba(160,30,108,.3));
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,.4));
       animation: logoEntra .9s ease both, logoFlutua 3.6s ease-in-out .9s infinite;
     }
     @keyframes logoEntra { 0% { opacity: 0; transform: scale(.7) } 60% { transform: scale(1.05) } 100% { opacity: 1; transform: scale(1) } }
     @keyframes logoFlutua { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
     .titulo {
       font-family: 'Pacifico', cursive; font-size: 44px; line-height: 1.05; margin: 6px 0 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 2px 4px rgba(160,30,108,.2));
+      color: #fff;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,.4));
     }
-    .tag { color: var(--muted); margin: 8px 0 0; font-weight: 700; letter-spacing: .3px }
+    .tag { color: #ffd9ef; margin: 8px 0 0; font-weight: 700; letter-spacing: .3px; text-shadow: 0 1px 6px rgba(0,0,0,.35) }
     .aviso-topo {
-      display: inline-block; margin: 14px auto 0; background: rgba(232,183,63,.2); border: 1px solid var(--gold);
-      color: #a0781f; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+      display: inline-block; margin: 14px auto 0; background: rgba(232,183,63,.22); border: 1px solid var(--gold);
+      color: #ffe9b0; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
     }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
@@ -75,13 +81,13 @@
     .cat {
       font-family: 'Pacifico', cursive; font-size: 29px; color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent2)); padding: 8px 26px; border-radius: 999px;
-      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(160,30,108,.3);
+      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 16px rgba(0,0,0,.35);
     }
     .cat-wrap { text-align: center }
-    .cat-nota { color: var(--muted); font-size: 13px; font-weight: 600; margin: 4px 0 14px }
+    .cat-nota { color: #f0cbe2; font-size: 13px; font-weight: 600; margin: 4px 0 14px }
 
-    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(160,30,108,.08); transition: transform .2s ease, box-shadow .2s ease }
-    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(160,30,108,.16) }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.22); transition: transform .2s ease, box-shadow .2s ease }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.3) }
     .item .esq { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0 }
     .item .nome-wrap { flex: 1; min-width: 0 }
     .item .nome { font-weight: 700; font-size: 16.5px; color: var(--ink) }
@@ -89,7 +95,7 @@
     .item .desc b { color: var(--accent); font-weight: 800 }
 
     .listas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
-    .listas .bloco { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: 0 3px 12px rgba(160,30,108,.08) }
+    .listas .bloco { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.22) }
     .listas .bloco.full { grid-column: 1 / -1 }
     .listas h4 { font-family: 'Pacifico', cursive; color: var(--accent); font-size: 19px; margin: 0 0 8px; text-align: center }
     .listas ul { margin: 0; padding-left: 18px }
@@ -101,7 +107,7 @@
     .q { display: flex; align-items: center; gap: 8px; flex: none }
     .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
     .q button.add { background: var(--accent); color: #fff }
-    .q output { min-width: 16px; text-align: center; font-weight: 700 }
+    .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--ink) }
 
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 }
@@ -123,16 +129,16 @@
     .info a { color: var(--accent); font-weight: 700 }
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px }
 
-    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10 }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #44103a; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: center; z-index: 10 }
     .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
     .bar button:not(:disabled) { animation: pulsaBtn 2s ease-in-out infinite }
     .bar button:disabled { opacity: .45; cursor: default; animation: none }
-    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(160,30,108,.45) } 70% { box-shadow: 0 0 0 12px rgba(160,30,108,0) } }
+    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(209,90,158,.55) } 70% { box-shadow: 0 0 0 12px rgba(209,90,158,0) } }
 
-    .overlay { position: fixed; inset: 0; background: rgba(50,15,40,.5); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
+    .overlay { position: fixed; inset: 0; background: rgba(30,8,24,.6); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
     .overlay.aberto { opacity: 1; pointer-events: auto }
 
-    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(50,15,40,.3) }
+    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: #fbe4f0; border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(30,8,24,.4) }
     .drawer.aberto { transform: translateY(0) }
     .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px }
     .drawer-topo h3 { font-family: 'Pacifico', cursive; font-size: 24px; margin: 0; color: var(--accent) }
@@ -141,17 +147,17 @@
     .drawer-itens .vazio { color: var(--muted); text-align: center; padding: 30px 0 }
     .drawer-total { padding: 8px 20px; font-weight: 700; color: var(--accent); text-align: right; font-size: 16px }
     .ci { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line) }
-    .ci .nome { flex: 1 }
+    .ci .nome { flex: 1; color: var(--ink) }
     .ci .nome small { display: block; color: var(--muted); font-size: 12px }
     .drawer-dados { padding: 6px 20px 2px }
-    .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px }
+    .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: var(--ink) }
     .drawer-dados input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 15px inherit; padding: 11px }
     .drawer-dados .dica { color: var(--muted); font-size: 12px; font-weight: 600; margin: 6px 0 0 }
     .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
 
     @media (prefers-reduced-motion: reduce) {
-      .brilhos, .bar button, .logo { animation: none !important }
+      .brilhos, .bar button, .logo, .banner { animation: none !important }
       .reveal { opacity: 1; transform: none }
     }
     @media (max-width: 420px) {
@@ -164,6 +170,7 @@
   <div class="brilhos" id="brilhos" aria-hidden="true"></div>
   <main>
     <header>
+      <img class="banner" id="banner" src="Captura%20de%20tela%202026-12-02%20174651.png" alt="Creme & Sabor - Geladinhos Gourmet">
       <img class="logo" id="logo" src="logo.png" alt="Creme & Sabor">
       <h1 class="titulo">Creme &amp; Sabor</h1>
       <p class="tag">🍧 Kits mini geladinhos gourmet para suas festas e comemorações! ✨</p>
@@ -273,14 +280,14 @@
     (function () {
       var box = document.getElementById("brilhos");
       if (!box) return;
-      var emojis = ["🍧", "🍨", "💜", "✨", "🌸"];
-      for (var i = 0; i < 16; i++) {
+      var emojis = ["🍧", "🍨", "💜", "✨", "🌸", "⭐", "🫐", "🍓"];
+      for (var i = 0; i < 28; i++) {
         var s = document.createElement("span");
         s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         s.style.left = Math.random() * 100 + "vw";
-        s.style.fontSize = (12 + Math.random() * 14) + "px";
+        s.style.fontSize = (12 + Math.random() * 16) + "px";
         s.style.animationDuration = (7 + Math.random() * 8) + "s";
-        s.style.animationDelay = (Math.random() * 8) + "s";
+        s.style.animationDelay = (Math.random() * 9) + "s";
         box.appendChild(s);
       }
     })();
