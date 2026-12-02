@@ -75,6 +75,10 @@
       display: inline-block; margin: 14px auto 0; background: rgba(232,183,63,.22); border: 1px solid var(--gold);
       color: #ffe9b0; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
     }
+    .aviso-frete {
+      display: inline-block; margin: 10px auto 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+      color: #ffe9f5; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
+    }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
@@ -124,6 +128,7 @@
     .info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .info p { margin: 5px 0 }
     .info a { color: var(--accent); font-weight: 700 }
+    .info .frete-info { color: var(--accent); font-weight: 700 }
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px }
 
     .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #44103a; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: center; z-index: 10 }
@@ -169,6 +174,7 @@
       <h1 class="titulo">Creme &amp; Sabor</h1>
       <p class="tag">🍧 Kits mini geladinhos gourmet para suas festas e comemorações! ✨</p>
       <div class="aviso-topo">⭐ Pedidos com 10 dias de antecedência • Garanta sua data!</div>
+      <div class="aviso-frete">🚚 Encomendas fora de Andradina: frete a combinar</div>
       <div class="divisor"></div>
     </header>
 
@@ -210,6 +216,7 @@
 
     <div class="info">
       <p>🍧 Monte seu pedido e chame no WhatsApp!</p>
+      <p class="frete-info">🚚 Encomendas fora de Andradina: frete a combinar</p>
       <p id="insta-wrap">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
       <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
     </div>
@@ -235,7 +242,7 @@
       <label for="c-data">Data da festa/entrega</label>
       <input id="c-data" type="text" placeholder="Ex: 20/12 (lembre: 10 dias de antecedência)">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: ponto de referência, recado...">
+      <input id="c-obs" type="text" placeholder="Ex: cidade/bairro, ponto de referência...">
     </div>
     <div class="drawer-rodape">
       <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
@@ -426,6 +433,7 @@
       if (dt) msg += "\nData: " + dt;
       if (obs) msg += "\nObservações: " + obs;
       msg += "\n\n⭐ Lembrete: pedidos com 10 dias de antecedência.";
+      msg += "\n🚚 Encomendas fora de Andradina: frete a combinar.";
       if (PIX_CHAVE) msg += "\n\n💳 Pix: " + PIX_CHAVE + " (" + PIX_TITULAR + ")";
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
     };
