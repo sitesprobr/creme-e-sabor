@@ -1,13 +1,13 @@
 var data = {
   kitsTradicional: [
-    ["Kit 50 unidades", "até 3 sabores • 60ml cada", 200, true],
-    ["Kit 100 unidades", "até 4 sabores • 60ml cada", 380, true],
-    ["Kit 150 unidades", "até 5 sabores • 60ml cada", 555, true]
+    ["Kit 50 unidades", "até 3 sabores • 60ml cada", 0, true],
+    ["Kit 100 unidades", "até 4 sabores • 60ml cada", 0, true],
+    ["Kit 150 unidades", "até 5 sabores • 60ml cada", 0, true]
   ],
   kitsTrufado: [
-    ["Kit 50 unidades", "até 3 sabores • 60ml cada", 225, true],
-    ["Kit 100 unidades", "até 4 sabores • 60ml cada", 430, true],
-    ["Kit 150 unidades", "até 5 sabores • 60ml cada", 630, true]
+    ["Kit 50 unidades", "até 3 sabores • 60ml cada", 0, true],
+    ["Kit 100 unidades", "até 4 sabores • 60ml cada", 0, true],
+    ["Kit 150 unidades", "até 5 sabores • 60ml cada", 0, true]
   ],
   saboresTradicional: [
     ["Pudim", "120ml • avulso", 7, false, "Captura de tela 2026-12-02 182811.png"],
