@@ -22,7 +22,7 @@ var data = {
     ["Maracujá trufado na casquinha de chocolate", "120ml • avulso", 8, false, "Captura de tela 2026-12-02 182821.png"],
     ["Uva trufada na casquinha de chocolate", "120ml • avulso", 8, false, "Captura de tela 2026-12-02 182909.png"],
     ["Sensação (morango na casquinha)", "120ml • avulso", 8, false, "Captura de tela 2026-12-02 182831.png"],
-    ["Ninho com Nutella trufado", "120ml • avulso", 8, false],
+    ["Ninho com Nutella trufado", "120ml • avulso", 8, false, "Captura de tela 2026-12-17 160316.png"],
     ["Floresta Negra", "120ml • avulso", 8, false, "Captura de tela 2026-12-17 160301.png"]
   ]
 };
